@@ -3,9 +3,14 @@ vim.cmd.colorscheme('catppuccin')
 -- disable netrw at the very start of your init.lua
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
-
--- Suggestion Command
-vim.opt.completeopt = { 'menuone', 'noinsert', 'popup', 'fuzzy'  }
+-- Auto pairs
+vim.pack.add({ 'https://github.com/windwp/nvim-autopairs' })
+require('nvim-autopairs').setup()
+-- autocomplete 
+vim.pack.add({
+  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range('1.*') },
+})
+require('blink.cmp').setup()
 -- Show Line Number
 vim.opt.number = true
 -- Related to Indent and Spaece
@@ -20,13 +25,6 @@ vim.lsp.enable('gopls')
 
 -- show error text next to the line
 vim.diagnostic.config({ virtual_text = true })
-
--- autocomplete
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(ev)
-    vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
-  end,
-})
 
 -- organize imports + format on save
 vim.api.nvim_create_autocmd('BufWritePre', {
@@ -53,6 +51,7 @@ vim.pack.add({
 })
 
 local builtin = require('telescope.builtin')
+local telescope_actions = require('telescope.actions')
 vim.keymap.set('n', '<space>ff', builtin.find_files, { desc = 'Telescope find files' })
 vim.keymap.set('n', '<space>fg', builtin.live_grep, { desc = 'Telescope live grep' })
 vim.keymap.set('n', '<space>fb', builtin.buffers, { desc = 'Telescope buffers' })
